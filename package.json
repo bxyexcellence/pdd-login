@@ -1,0 +1,33 @@
+{
+  "name": "pdd-login",
+  "version": "1.0.0",
+  "description": "拼多多登录验证码发送工具",
+  "main": "send_code.js",
+  "scripts": {
+    "send:auto": "node send_code_auto.js",
+    "send:simple": "node send_code_simple.js",
+    "sms:test": "node receive_sms_api.js",
+    "sms:extract": "node test_sms_extract.js",
+    "login:complete": "node pdd_login_complete.js"
+  },
+  "keywords": [
+    "pdd",
+    "pinduoduo",
+    "login",
+    "verification-code"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "puppeteer": "^21.0.0",
+    "axios": "^1.6.0",
+    "form-data": "^4.0.0"
+  },
+  "optionalDependencies": {
+    "opencv4nodejs": "^5.6.0"
+  }
+}
+
