@@ -308,9 +308,39 @@ class PDDCompleteLogin {
         try {
             return await puppeteer.launch(launchOptions);
         } catch (error) {
-            // 尝试使用系统 Chrome
-            launchOptions.executablePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-            return await puppeteer.launch(launchOptions);
+            // 尝试使用系统 Chrome（跨平台支持）
+            let chromePaths = [];
+            const platform = process.platform;
+            
+            if (platform === 'win32') {
+                // Windows 系统 - 尝试多个可能的路径
+                chromePaths = [
+                    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+                    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'
+                ];
+            } else if (platform === 'darwin') {
+                // macOS 系统
+                chromePaths = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
+            } else if (platform === 'linux') {
+                // Linux 系统
+                chromePaths = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser'];
+            }
+            
+            // 尝试找到可用的 Chrome 路径
+            for (const chromePath of chromePaths) {
+                if (fs.existsSync(chromePath)) {
+                    launchOptions.executablePath = chromePath;
+                    try {
+                        return await puppeteer.launch(launchOptions);
+                    } catch (e) {
+                        // 如果这个路径失败，继续尝试下一个
+                        continue;
+                    }
+                }
+            }
+            
+            // 如果所有路径都失败，抛出原始错误
+            throw error;
         }
     }
 
